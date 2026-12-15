@@ -4,7 +4,7 @@
   "description": "obentoo.org — coming-soon landing site (Astro 7 + Cloudflare Workers Static Assets)",
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=22.18.0",
     "pnpm": ">=12.7.0"
@@ -33,7 +33,7 @@
   "license": "UNLICENSED",
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "astro": "^7.4.14",
+    "astro": "^7.5.1",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
