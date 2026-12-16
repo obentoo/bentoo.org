@@ -29,12 +29,12 @@ updates:
 
   # Actions are pinned by commit SHA; Dependabot keeps the SHA pin and updates
   # the trailing version comment.
+  # github-actions accepts only `default-days` in `cooldown`: the semver-*-days
+  # keys made GitHub reject this whole file (2026-11-08 to 2026-12-16), so no
+  # version update ran for either ecosystem.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
-      semver-major-days: 7
-      semver-minor-days: 7
-      semver-patch-days: 7
