@@ -3,34 +3,57 @@ minimumReleaseAge: 10080
 # Packages allowed to skip the age rule. Empty by policy: an entry needs a
 # comment of its own naming the advisory or reason that justifies it.
 # 2026-12-14: cooldown waived at the author's request for the astro 7.5.1 and pnpm
-# 12.29.0 (packageManager) bumps. These are those packages and the exact transitive
-# versions they pull that were published 2026-12-08..14. All of them are past the
+# 12.29.0 (packageManager) bumps. These are the transitive versions it pulled that were
+# published 2026-12-08..14 and are still in the lockfile. All of them are past the
 # 7-day mark on 2026-12-22: drop these entries then.
+# 2026-12-18: cooldown waived again for the astro 7.5.2, pnpm 12.30.1 and Dependabot
+# (wrangler, jsdom, @playwright/test, @types/node, js-yaml) refresh. These are the
+# versions it pulled that were published 2026-12-11..17. All of them are past the
+# 7-day mark on 2026-12-25: drop these entries then.
 minimumReleaseAgeExclude:
-  - 'astro@7.5.1' # cooldown waived 2026-12-14, see above
   - '@astrojs/internal-helpers@0.14.0' # cooldown waived 2026-12-14, see above
   - '@astrojs/markdown-satteri@0.5.0' # cooldown waived 2026-12-14, see above
   - '@astrojs/runtime@0.1.4' # cooldown waived 2026-12-14, see above
   - '@astrojs/vite-plugin-astro@0.1.6' # cooldown waived 2026-12-14, see above
   - 'postcss@8.5.35' # cooldown waived 2026-12-14, see above
   - 'vite@8.4.3' # cooldown waived 2026-12-14, see above
-  - 'pnpm@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.android-arm64@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.android-x64@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.darwin-arm64@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.darwin-x64@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.freebsd-x64@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.linux-arm64@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.linux-arm64-musl@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.linux-loong64@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.linux-ppc64@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.linux-riscv64@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.linux-s390x@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.linux-x64@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.linux-x64-musl@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.netbsd-x64@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.win32-arm64@12.29.0' # cooldown waived 2026-12-14, see above
-  - '@pnpm/exe.win32-x64@12.29.0' # cooldown waived 2026-12-14, see above
+  - 'astro@7.5.2' # cooldown waived 2026-12-18, see above
+  - '@oxc-project/types@0.163.0' # cooldown waived 2026-12-18, see above
+  - 'pnpm@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.android-arm64@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.android-x64@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.darwin-arm64@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.darwin-x64@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.freebsd-x64@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.linux-arm64@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.linux-arm64-musl@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.linux-loong64@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.linux-ppc64@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.linux-riscv64@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.linux-s390x@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.linux-x64@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.linux-x64-musl@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.netbsd-x64@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.win32-arm64@12.30.1' # cooldown waived 2026-12-18, see above
+  - '@pnpm/exe.win32-x64@12.30.1' # cooldown waived 2026-12-18, see above
+  - 'rolldown@1.5.1' # cooldown waived 2026-12-18, see above
+  - '@rolldown/binding-android-arm64@1.5.1' # cooldown waived 2026-12-18, see above
+  - '@rolldown/binding-android-arm-eabi@1.5.1' # cooldown waived 2026-12-18, see above
+  - '@rolldown/binding-darwin-arm64@1.5.1' # cooldown waived 2026-12-18, see above
+  - '@rolldown/binding-darwin-x64@1.5.1' # cooldown waived 2026-12-18, see above
+  - '@rolldown/binding-freebsd-x64@1.5.1' # cooldown waived 2026-12-18, see above
+  - '@rolldown/binding-linux-arm64-gnu@1.5.1' # cooldown waived 2026-12-18, see above
+  - '@rolldown/binding-linux-arm64-musl@1.5.1' # cooldown waived 2026-12-18, see above
+  - '@rolldown/binding-linux-arm-gnueabihf@1.5.1' # cooldown waived 2026-12-18, see above
+  - '@rolldown/binding-linux-ppc64-gnu@1.5.1' # cooldown waived 2026-12-18, see above
+  - '@rolldown/binding-linux-s390x-gnu@1.5.1' # cooldown waived 2026-12-18, see above
+  - '@rolldown/binding-linux-x64-gnu@1.5.1' # cooldown waived 2026-12-18, see above
+  - '@rolldown/binding-linux-x64-musl@1.5.1' # cooldown waived 2026-12-18, see above
+  - '@rolldown/binding-openharmony-arm64@1.5.1' # cooldown waived 2026-12-18, see above
+  - '@rolldown/binding-win32-arm64-msvc@1.5.1' # cooldown waived 2026-12-18, see above
+  - '@rolldown/binding-win32-x64-msvc@1.5.1' # cooldown waived 2026-12-18, see above
+  - 'tough-cookie@6.1.1' # cooldown waived 2026-12-18, see above
+  - 'whatwg-url@17.3.2' # cooldown waived 2026-12-18, see above
 
 # rolldown >= 1.2.19 lists @rolldown/binding-wasm32-wasi again; that binding pins
 # @emnapi/{core,runtime} 2.0.0-beta.2, and pnpm then hands the beta runtime to
