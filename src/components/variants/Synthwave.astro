@@ -14,6 +14,7 @@ const content = synthwave[lang];
 const strings = stringsFor(lang);
 const path = localizedPath('/v/synthwave/', lang);
 const privacyHref = localizedPath('/privacy', lang);
+const downloadHref = localizedPath('/download/', lang);
 const buttondownUser = import.meta.env.PUBLIC_BUTTONDOWN_USERNAME ?? 'bentoo';
 ---
 <VariantLayout
@@ -245,7 +246,7 @@ const buttondownUser = import.meta.env.PUBLIC_BUTTONDOWN_USERNAME ?? 'bentoo';
       </form>
     </div>
     <p class="privacy-consent">
-      {strings.privacyConsent} <a href={privacyHref}>{strings.privacyLinkLabel}</a>
+      {strings.privacyConsent} <a href={privacyHref}>{strings.privacyLinkLabel}</a> · <a href={downloadHref}>{strings.downloadTitle}</a>
     </p>
   </main>
 

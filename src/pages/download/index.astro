@@ -1,0 +1,23 @@
+---
+// /download/ in the default locale.
+import NoticesLayout from '~/layouts/NoticesLayout.astro';
+import DownloadPage from '~/components/downloads/DownloadPage.astro';
+import { stringsFor } from '~/i18n';
+import { DEFAULT_LOCALE } from '~/utils/getLang';
+import { loadLatestRelease } from '~/utils/releases';
+import { localizedPath } from '~/utils/siteUrl';
+
+const lang = DEFAULT_LOCALE;
+const s = stringsFor(lang);
+const release = await loadLatestRelease();
+---
+<NoticesLayout
+  lang={lang}
+  path={localizedPath('/download/', lang)}
+  title={`${s.downloadTitle} — Bentoo`}
+  description={s.downloadIntro}
+  backHref={localizedPath('/', lang)}
+  backLabel={s.backLink}
+>
+  <DownloadPage release={release} lang={lang} />
+</NoticesLayout>

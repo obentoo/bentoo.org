@@ -449,6 +449,8 @@ const currentFlagSvg = FLAG_SVG[lang];
     .bd-lang-fab.is-open .bd-lang-globe { transform: rotate(180deg); }
 
     .bd-lang-menu {
+      /* the closed list is invisible: only its open items take clicks */
+      pointer-events: none;
       position: absolute;
       bottom: calc(100% + 10px);
       left: 50%;

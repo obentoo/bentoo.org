@@ -14,6 +14,7 @@ const content = v3c[lang];
 const strings = stringsFor(lang);
 const path = localizedPath('/v/v3c/', lang);
 const privacyHref = localizedPath('/privacy', lang);
+const downloadHref = localizedPath('/download/', lang);
 const buttondownUser = import.meta.env.PUBLIC_BUTTONDOWN_USERNAME ?? 'bentoo';
 const tickerSpansDoubled = [...content.tickerSpans, ...content.tickerSpans];
 ---
@@ -493,7 +494,7 @@ const tickerSpansDoubled = [...content.tickerSpans, ...content.tickerSpans];
       </form>
     </div>
     <p class="privacy-consent">
-      {strings.privacyConsent} <a href={privacyHref}>{strings.privacyLinkLabel}</a>
+      {strings.privacyConsent} <a href={privacyHref}>{strings.privacyLinkLabel}</a> · <a href={downloadHref}>{strings.downloadTitle}</a>
     </p>
 
     <div class="doc-foot">

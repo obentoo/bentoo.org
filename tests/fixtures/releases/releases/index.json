@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "updated": "2026-10-11T12:00:00Z",
+  "releases": [
+    {
+      "date": "2026.10.11",
+      "isos": [
+        "bentoo-2026.10.11-kde-systemd-v3.iso",
+        "bentoo-2026.10.11-minimal-systemd-v3.iso"
+      ],
+      "sha256sums": "releases/2026.10.11/SHA256SUMS",
+      "signature": "releases/2026.10.11/SHA256SUMS.asc",
+      "pubkey": "releases/2026.10.11/bentoo-release-key.asc"
+    },
+    {
+      "date": "2026.10.04",
+      "isos": [
+        "bentoo-2026.10.04-minimal-systemd-v3.iso"
+      ],
+      "sha256sums": "releases/2026.10.04/SHA256SUMS",
+      "signature": "releases/2026.10.04/SHA256SUMS.asc",
+      "pubkey": "releases/2026.10.04/bentoo-release-key.asc"
+    }
+  ]
+}

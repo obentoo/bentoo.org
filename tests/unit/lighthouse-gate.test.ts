@@ -27,7 +27,7 @@ const ciWorkflow = (): Raw => yaml.load(readFileSync(CI_FILE, 'utf8')) as Raw;
 // with the real files, so a predicate that fires wrongly fails here first.
 // ---------------------------------------------------------------------------
 
-const EXPECTED_PATHS = ['/notices/index.html', '/privacy/index.html', '/pt/notices/index.html'];
+const EXPECTED_PATHS = ['/download/index.html', '/notices/index.html', '/privacy/index.html', '/pt/notices/index.html'];
 const LOCALES = ['pt', 'es'];
 
 /** The path LHCI serves from staticDistDir; the host is rewritten by LHCI. */
@@ -214,7 +214,7 @@ describe('lighthouserc.cjs audits deterministic, indexable pages (R3.1, R3.3)', 
     expect(urls().filter(isVariant), 'variant pages are noindex').toEqual([]);
   });
 
-  it('audits exactly the privacy page and the notice index in the default locale and in pt', () => {
+  it('audits exactly the privacy and download pages and the notice index in the default locale and in pt', () => {
     const list = urls();
     expect(Array.isArray(list)).toBe(true);
     expect(list.map(auditedPath).sort()).toEqual(EXPECTED_PATHS);

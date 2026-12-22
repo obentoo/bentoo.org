@@ -63,7 +63,13 @@ Cloudflare dashboard.
 | `PUBLIC_CF_ANALYTICS_TOKEN` | `${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}` | **left unset on purpose**: `obentoo.org` uses Web Analytics **auto-install**, so Cloudflare injects the beacon at the edge; setting this too would add a second beacon and count every visit twice |
 | `PUBLIC_BUTTONDOWN_USERNAME` | `${{ vars.PUBLIC_BUTTONDOWN_USERNAME }}` | the Buttondown account the newsletter form posts to; empty falls back to `bentoo` |
 
-The last two are **repository variables, not secrets**: both values end up in the
+The build also reads `releases/index.json`, `SHA256SUMS` and the ISO sizes from
+the release bucket for `/download/`. If the bucket does not answer, the build
+fails and the deployed site stays as it was. **A new release appears on the page
+only after a deploy**: run `gh workflow run deploy.yml` after
+`shidashi release upload`.
+
+The last two variables above are **repository variables, not secrets**: both values end up in the
 public HTML. An unset variable resolves to an empty string, so the build quietly
 uses the fallbacks above. `PUBLIC_BUTTONDOWN_USERNAME` is set (`bentoo`);
 `PUBLIC_CF_ANALYTICS_TOKEN` stays unset while auto-install is on — set it only
@@ -72,7 +78,10 @@ Analytics → `obentoo.org`).
 
 Never set here:
 
-- `NOTICES_DIR` / `NOTICES_INTEGRATION_BUILD` — test-only; must never be set here.
+- `NOTICES_DIR` / `NOTICES_INTEGRATION_BUILD` / `RELEASES_DIR` — test-only; must never be set here.
+
+`RELEASES_ORIGIN` is optional: the public origin of the release bucket
+(default `https://downloads.obentoo.org`), read by the download page.
 
 `CF_PAGES_BRANCH` belonged to the retired Pages flow; the code still treats
 `CF_PAGES_BRANCH=main` as production, but nothing sets it any more.

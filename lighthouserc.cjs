@@ -7,6 +7,7 @@ module.exports = {
       // variants are noindex by design — auditing them measured the draw.
       url: [
         'http://localhost/privacy/index.html',
+        'http://localhost/download/index.html',
         'http://localhost/notices/index.html',
         'http://localhost/pt/notices/index.html',
       ],
