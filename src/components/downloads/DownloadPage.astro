@@ -1,0 +1,113 @@
+---
+// Body of /download/ in any locale: the newest release's ISOs, how to verify
+// them and how to write one to a USB stick. Static: no JavaScript.
+import { stringsFor } from '~/i18n';
+import { htmlLangFor, type Lang } from '~/utils/getLang';
+import {
+  formatSize,
+  RELEASE_KEY_FILE,
+  RELEASE_KEY_FINGERPRINT,
+  type Flavor,
+  type Release,
+} from '~/utils/releases';
+
+export interface Props {
+  release: Release;
+  lang: Lang;
+}
+
+const { release, lang } = Astro.props;
+const s = stringsFor(lang);
+const locale = htmlLangFor(lang);
+
+const FLAVOR_NAME: Record<Flavor, string> = { minimal: 'Minimal', kde: 'KDE Plasma', gnome: 'GNOME', wm: 'Wayland WM' };
+const flavorText: Record<Flavor, string> = {
+  minimal: s.downloadFlavor_minimal,
+  kde: s.downloadFlavor_kde,
+  gnome: s.downloadFlavor_gnome,
+  wm: s.downloadFlavor_wm,
+};
+
+const day = release.version.replaceAll('.', '-');
+const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`));
+const fingerprint = RELEASE_KEY_FINGERPRINT.match(/.{4}/g)!.join(' ');
+
+const example = release.isos[0];
+const resume = `curl -fL -C - -O ${example.url}`;
+const verify = [
+  `curl -fLO ${release.baseUrl}SHA256SUMS`,
+  `curl -fLO ${release.baseUrl}SHA256SUMS.asc`,
+  `curl -fLO ${release.baseUrl}${RELEASE_KEY_FILE}`,
+  `gpg --import ${RELEASE_KEY_FILE}`,
+  'gpg --verify SHA256SUMS.asc SHA256SUMS',
+  'sha256sum -c --ignore-missing SHA256SUMS',
+].join('\n');
+const write = `sudo dd if=${example.file} of=/dev/sdX bs=4M status=progress oflag=sync`;
+---
+<h1 class="dl-heading">{s.downloadTitle}</h1>
+<p class="dl-intro">{s.downloadIntro}</p>
+<p class="dl-release">{s.downloadRelease} <strong>{release.version}</strong> · <time datetime={day}>{date}</time></p>
+
+<ul class="dl-list">
+  {release.isos.map((iso) => (
+    <li class="dl-iso" data-flavor={iso.flavor}>
+      <h2>{FLAVOR_NAME[iso.flavor]}</h2>
+      <p>{flavorText[iso.flavor]}</p>
+      <p class="dl-meta">{`${formatSize(iso.bytes, locale)} · x86-64-${iso.arch} · ${iso.init}`}</p>
+      <p><a class="dl-button" href={iso.url}>{`${s.downloadButton} ${FLAVOR_NAME[iso.flavor]}`}</a></p>
+      <p class="dl-sum">SHA-256 <code>{iso.sha256}</code></p>
+    </li>
+  ))}
+</ul>
+
+<p class="dl-note">{s.downloadRequirements}</p>
+
+<h2>{s.downloadResumeTitle}</h2>
+<p>{s.downloadResumeBody}</p>
+<pre tabindex="0"><code>{resume}</code></pre>
+
+<h2>{s.downloadVerifyTitle}</h2>
+<p>{s.downloadVerifyBody}</p>
+<pre tabindex="0"><code>{verify}</code></pre>
+<p>{s.downloadFingerprint}</p>
+<p><code class="dl-fingerprint">{fingerprint}</code></p>
+
+<h2>{s.downloadWriteTitle}</h2>
+<p>{s.downloadWriteBody}</p>
+<pre tabindex="0"><code>{write}</code></pre>
+
+<style>
+  .dl-heading { font-size: 2rem; margin: 0 0 0.75rem; }
+  .dl-intro { margin: 0 0 1rem; color: #c9c9c9; }
+  .dl-release { margin: 0 0 1.5rem; }
+  h2 { font-size: 1.25rem; margin: 2.25rem 0 0.5rem; }
+  .dl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .dl-iso { border: 1px solid #333; border-radius: 0.5rem; padding: 1.25rem; background: #131313; }
+  .dl-iso h2 { margin: 0 0 0.25rem; }
+  .dl-iso p { margin: 0 0 0.75rem; }
+  .dl-meta { color: #c9c9c9; }
+  .dl-button {
+    display: inline-block;
+    min-height: 44px;
+    line-height: 44px;
+    padding: 0 1.25rem;
+    border-radius: 0.375rem;
+    background: #9eb6ff;
+    color: #0a0a0a;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .dl-button:hover, .dl-button:focus-visible { background: #c3d1ff; }
+  .dl-iso .dl-sum { margin: 0; font-size: 0.8rem; color: #c9c9c9; }
+  .dl-sum code, .dl-fingerprint { overflow-wrap: anywhere; }
+  .dl-note { margin: 1.5rem 0 0; }
+  pre {
+    margin: 0 0 1rem;
+    padding: 1rem;
+    overflow-x: auto;
+    background: #161616;
+    border: 1px solid #333;
+    border-radius: 0.375rem;
+    font-size: 0.85rem;
+  }
+</style>

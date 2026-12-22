@@ -48,6 +48,8 @@ export default defineConfig({
       PUBLIC_IS_PRODUCTION: 'true',
       NOTICES_DIR: 'tests/fixtures/notices',
       NOTICES_INTEGRATION_BUILD: 'true',
+      // The download page over a fixed release, so no test needs the bucket.
+      RELEASES_DIR: 'tests/fixtures/releases',
     },
   },
   projects: [

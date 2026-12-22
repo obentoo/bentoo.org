@@ -69,7 +69,7 @@ describe('sitemap.xml with notices (R5.4)', () => {
     vi.stubEnv('PUBLIC_SITE_URL', O);
     collection.entries = [entry('2026-10-02-gtk+-fix'), entry('2026-10-02-gtk-fix')];
     const locs = [...(await sitemap()).keys()].sort();
-    const expected = ['/', '/notices/', '/notices/2026-10-02-gtk+-fix/', '/notices/2026-10-02-gtk-fix/']
+    const expected = ['/', '/download/', '/notices/', '/notices/2026-10-02-gtk+-fix/', '/notices/2026-10-02-gtk-fix/']
       .flatMap((p) => Object.values(localized(p)).slice(0, LOCALE_COUNT))
       .sort();
     expect(locs).toEqual(expected);
@@ -99,7 +99,7 @@ describe('sitemap.xml with notices (R5.4)', () => {
   it('lists the notice index even with no notices', async () => {
     vi.stubEnv('PUBLIC_SITE_URL', O);
     expect([...(await sitemap()).keys()].sort()).toEqual(
-      [...Object.values(localized('/')).slice(0, LOCALE_COUNT), ...Object.values(localized('/notices/')).slice(0, LOCALE_COUNT)].sort()
+      ['/', '/download/', '/notices/'].flatMap((p) => Object.values(localized(p)).slice(0, LOCALE_COUNT)).sort()
     );
   });
 

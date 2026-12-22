@@ -31,7 +31,7 @@ export const GET: APIRoute = async () => {
   // Notice ids are limited to [a-z0-9+_-] by the schema, so they need no
   // XML escaping.
   const notices = await getCollection('notices');
-  const paths = ['/', '/notices/', ...notices.map((n) => `/notices/${n.id}/`)];
+  const paths = ['/', '/download/', '/notices/', ...notices.map((n) => `/notices/${n.id}/`)];
   const urls = paths.map(entriesFor).join('');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -14,6 +14,7 @@ const content = mario[lang];
 const strings = stringsFor(lang);
 const path = localizedPath('/v/mario/', lang);
 const privacyHref = localizedPath('/privacy', lang);
+const downloadHref = localizedPath('/download/', lang);
 const buttondownUser = import.meta.env.PUBLIC_BUTTONDOWN_USERNAME ?? 'bentoo';
 ---
 <VariantLayout
@@ -438,6 +439,9 @@ const buttondownUser = import.meta.env.PUBLIC_BUTTONDOWN_USERNAME ?? 'bentoo';
       text-align: center;
       margin-top: 10px;
       max-width: 420px;
+      /* above the hills, which cover it on a phone */
+      position: relative;
+      z-index: 8;
     }
     .v-mario .privacy-consent a { color: var(--coin); text-decoration: underline; }
 
@@ -520,7 +524,7 @@ const buttondownUser = import.meta.env.PUBLIC_BUTTONDOWN_USERNAME ?? 'bentoo';
         </div>
       </form>
       <p class="privacy-consent">
-        {strings.privacyConsent} <a href={privacyHref}>{strings.privacyLinkLabel}</a>
+        {strings.privacyConsent} <a href={privacyHref}>{strings.privacyLinkLabel}</a> · <a href={downloadHref}>{strings.downloadTitle}</a>
       </p>
 
       <div class="ground" style="width:100%">

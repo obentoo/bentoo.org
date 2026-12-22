@@ -1,0 +1,30 @@
+---
+// /<lang>/download/ for every non-default locale.
+import NoticesLayout from '~/layouts/NoticesLayout.astro';
+import DownloadPage from '~/components/downloads/DownloadPage.astro';
+import { stringsFor } from '~/i18n';
+import { LOCALES, DEFAULT_LOCALE, type Lang } from '~/utils/getLang';
+import { loadLatestRelease } from '~/utils/releases';
+import { localizedPath } from '~/utils/siteUrl';
+
+export function getStaticPaths() {
+  return LOCALES.filter((l) => l !== DEFAULT_LOCALE).map((lang) => ({
+    params: { lang },
+  }));
+}
+
+type Params = { lang: Exclude<Lang, typeof DEFAULT_LOCALE> };
+const { lang } = Astro.params as Params;
+const s = stringsFor(lang);
+const release = await loadLatestRelease();
+---
+<NoticesLayout
+  lang={lang}
+  path={localizedPath('/download/', lang)}
+  title={`${s.downloadTitle} — Bentoo`}
+  description={s.downloadIntro}
+  backHref={localizedPath('/', lang)}
+  backLabel={s.backLink}
+>
+  <DownloadPage release={release} lang={lang} />
+</NoticesLayout>
