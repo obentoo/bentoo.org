@@ -96,10 +96,17 @@ function selectorMajor(key: string): number | null {
   return null;
 }
 
-/** Problem with one override, or null: scoped to one major and pinned to an exact release of it. */
+/** pnpm's override value that drops the dependency instead of replacing its version. */
+const REMOVED = '-';
+
+/**
+ * Problem with one override, or null: scoped to one major and pinned to an exact release
+ * of it, or removed from one named parent.
+ */
 function overrideProblem(key: string, value: unknown): string | null {
   const major = selectorMajor(key);
   if (major === null) return `${key}: not scoped to the vulnerable major`;
+  if (value === REMOVED) return isParentScoped(key) ? null : `${key}: removal must name the parent it applies to`;
   if (typeof value !== 'string' || !/^\d+\.\d+\.\d+$/.test(value)) return `${key}: ${JSON.stringify(value)} is not an exact release`;
   if (parseVersion(value)![0] !== major) return `${key}: ${value} leaves major ${major}`;
   return null;
@@ -218,6 +225,13 @@ describe('the guards themselves reject the wrong shapes', () => {
     }
   });
 
+  // Hostile: an unparented removal takes the package away from dependents that do load it.
+  it('a removal is accepted only from a named parent and within one major', () => {
+    expect(overrideProblem('astro>svgo@4', '-')).toBeNull();
+    expect(overrideProblem('svgo@4', '-')).not.toBeNull();
+    expect(overrideProblem('astro>svgo', '-')).not.toBeNull();
+  });
+
   it('an osv-scanner exception without expiry, with a non-date expiry, or without reason is refused', () => {
     expect(osvProblems('[[IgnoredVulns]]\nid = "GHSA-aaaa-bbbb-cccc"\nreason = "undici via miniflare"\n')).toHaveLength(1);
     expect(osvProblems('[[IgnoredVulns]]\nid = "GHSA-aaaa-bbbb-cccc"\nignoreUntil = "never"\nreason = "x"\n')).toHaveLength(1);
@@ -259,7 +273,7 @@ describe('every override is narrow and justified (R2.4)', () => {
     expect(existsSync(WORKSPACE)).toBe(true);
   });
 
-  it('each override is scoped to one major and pinned to an exact release of it', () => {
+  it('each override is scoped to one major and pinned to an exact release of it, or removed from one parent', () => {
     const problems = Object.entries(overrides())
       .map(([k, v]) => overrideProblem(k, v))
       .filter((p): p is string => p !== null);
@@ -289,6 +303,28 @@ describe('every override is narrow and justified (R2.4)', () => {
       }
     }
     expect(stray).toEqual([]);
+  });
+
+  it('each removal took effect: no locked copy of the parent still depends on the package', () => {
+    const left: string[] = [];
+    for (const [selector, value] of Object.entries(overrides())) {
+      if (value !== REMOVED) continue;
+      const parent = selector.split(PARENT_SEP)[0];
+      const target = targetOf(selector);
+      const name = target.slice(0, target.lastIndexOf('@'));
+      for (const [key, snapshot] of Object.entries((lock().snapshots ?? {}) as Raw)) {
+        // A snapshot key carries its peers in parentheses: astro@7.5.2(yaml@2.9.1).
+        if (lockName(key.replace(/\(.*$/, '')) !== parent) continue;
+        if (snapshot?.dependencies?.[name] ?? snapshot?.optionalDependencies?.[name]) left.push(`${key} > ${name}`);
+      }
+    }
+    expect(left).toEqual([]);
+  });
+
+  // Side effect: svgoOptimizer imports svgo lazily, so enabling it would fail only at build time.
+  it('the Astro config does not enable svgoOptimizer while svgo is removed', () => {
+    if (overrides()['astro>svgo@4'] !== REMOVED) return;
+    expect(readFileSync(path.join(ROOT, 'astro.config.mjs'), 'utf8')).not.toContain('svgoOptimizer');
   });
 });
 

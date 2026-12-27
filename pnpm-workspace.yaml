@@ -88,3 +88,7 @@ overrides:
   yaml@2: 2.9.1
   # GHSA-37g9-w4hg-h9qr (CVE-2026-140009) — miniflare (via wrangler) pins ws 8.21.0 exactly, even in wrangler 4.169.0. 8.23.0 published 2026-11-12.
   ws@8: 8.23.0
+  # GHSA-42h4-gpjh-8xhf GHSA-f3vc-4w2g-4762 GHSA-5pwf-qwq7-cwxj GHSA-pvqx-4ghw-x6gp GHSA-67qx-9g9r-35qr GHSA-qx47-vpjg-465w (domutils) GHSA-2xp8-p559-r942 GHSA-4x64-245j-54h4 GHSA-9j36-46c5-8qff (css-what)
+  # '-' removes svgo: 4.1.0, the latest, still needs the vulnerable majors. Astro imports it only when
+  # svgoOptimizer is enabled, which this site never does. Drop this entry when svgo ships svg/svgo#2357.
+  'astro>svgo@4': '-'
