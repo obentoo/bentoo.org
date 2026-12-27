@@ -227,6 +227,11 @@ comment listing the GHSA ids it closes and the parent that pins the package.
 Prefer bumping a direct dependency when that fixes it; drop an override once
 every parent has moved past the vulnerable range.
 
+When no patched release fits and the site never loads the package, the override
+may remove it instead: `'parent>package@major': '-'`, always with the parent
+named. `astro>svgo@4` is the one case today; Astro loads svgo only for
+`svgoOptimizer`, so do not enable that while the entry exists.
+
 **Exceptions.** An advisory with no patched release old enough is recorded
 where the scanners read it, with an expiry, so the scan fails again on the
 date the fix becomes eligible:
